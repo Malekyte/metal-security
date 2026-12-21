@@ -1,0 +1,52 @@
+# Selected configuration; not a deployable replacement.
+schema_version: 34
+http:
+  address: 0.0.0.0:3000
+  session_ttl: 30d
+dns:
+  bind_hosts:
+  - 0.0.0.0
+  port: 53
+  anonymize_client_ip: false
+  ratelimit: 20
+  refuse_any: true
+  upstream_mode: load_balance
+  cache_enabled: true
+  cache_size: 4194304
+  cache_ttl_min: 0
+  cache_ttl_max: 0
+  enable_dnssec: true
+  aaaa_disabled: false
+  use_private_ptr_resolvers: false
+  serve_plain_dns: true
+  hostsfile_enabled: true
+filtering:
+  rewrites:
+  - domain: '*.metal.sentinull.dev'
+    answer: 192.168.0.10
+    enabled: true
+  - domain: gateway.metal.sentinull.dev
+    answer: 192.168.0.101
+    enabled: false
+  rewrites_enabled: true
+  filtering_enabled: true
+  protection_enabled: true
+  blocking_mode: default
+  blocked_response_ttl: 10
+  filters_update_interval: 24
+  parental_enabled: false
+  safebrowsing_enabled: false
+tls:
+  enabled: false
+  server_name: ''
+  force_https: false
+  strict_sni_check: false
+dhcp:
+  enabled: false
+querylog:
+  enabled: true
+  interval: 90d
+  file_enabled: true
+statistics:
+  enabled: true
+  interval: 1d

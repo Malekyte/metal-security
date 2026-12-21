@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+ENV_FILE="/etc/metallurgy/acme/godaddy.env"
+STATE_DIR="/run/metallurgy/acme"
+ZONE="sentinull.dev"
+
+log() {
+    logger --tag metallurgy-acme "$1"
+    echo "$1"
+}
+
+[[ -n "${CERTBOT_VALIDATION:-}" ]] || {
+    log "ERROR: CERTBOT_VALIDATION is not set."
+    exit 1
+}
+
+set -a
+source "${ENV_FILE}"
+set +a
+
+state_key="$(
+    printf '%s' "${CERTBOT_VALIDATION}" |
+    sha256sum |
+    awk '{print $1}'
+)"
+
+state_file="${STATE_DIR}/${state_key}.record"
+
+if [[ ! -f "${state_file}" ]]; then
+    log "No saved DNS record ID found; nothing to clean up."
+    exit 0
+fi
+
+record_id="$(cat "${state_file}")"
+request_id="$(python3 -c 'import uuid; print(uuid.uuid4())')"
+
+curl --fail-with-body --silent --show-error \
+    -X DELETE \
+    "https://api.godaddy.com/v3/domains/zones/${ZONE}/dns-records/${record_id}" \
+    -H "Authorization: Bearer ${GODADDY_PAT}" \
+    -H "Idempotency-Key: ${request_id}" \
+    >/dev/null
+
+rm -f "${state_file}"
+
+log "Deleted ACME TXT record ${record_id}."

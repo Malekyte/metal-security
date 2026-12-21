@@ -1,0 +1,11 @@
+repository_path	destination_path	owner	group	mode
+stacks/adguard/compose.yaml	/opt/stacks/adguard/compose.yaml	root	root	644
+stacks/authentik/compose.yml	/opt/stacks/authentik/compose.yml	root	root	644
+stacks/nginx-proxy-manager/compose.yaml	/opt/stacks/nginx-proxy-manager/compose.yaml	root	root	644
+hosts/metallurgy/systemd/metallurgy-ddns.service	/etc/systemd/system/metallurgy-ddns.service	root	root	644
+hosts/metallurgy/systemd/metallurgy-ddns.timer	/etc/systemd/system/metallurgy-ddns.timer	root	root	644
+scripts/dns/metallurgy_ddns.sh	/usr/local/sbin/metallurgy_ddns.sh	root	root	750
+scripts/acme/metallurgy-acme-auth	/usr/local/sbin/metallurgy-acme-auth	root	root	750
+scripts/acme/metallurgy-acme-cleanup	/usr/local/sbin/metallurgy-acme-cleanup	root	root	750
+scripts/acme/deploy/metallurgy-ingress-sync	/etc/letsencrypt/renewal-hooks/deploy/metallurgy-ingress-sync	root	root	750
+scripts/acme/deploy/metallurgy-npm-sync	/etc/letsencrypt/renewal-hooks/deploy/metallurgy-npm-sync	root	root	750

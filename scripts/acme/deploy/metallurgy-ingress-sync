@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+# Metallurgy Public Ingress Certificate Synchronization
+# Reloads the dedicated Nginx ingress following
+# successful wildcard certificate renewal.
+
+set -euo pipefail
+
+CERT_LINEAGE="/etc/letsencrypt/live/metal.sentinull.dev"
+CONTAINER="metallurgy-ingress"
+
+if [[ "${RENEWED_LINEAGE:-}" != "$CERT_LINEAGE" ]]; then
+    exit 0
+fi
+
+docker exec "$CONTAINER" nginx -t
+docker exec "$CONTAINER" nginx -s reload
+
+echo "Metallurgy ingress certificate reloaded successfully."

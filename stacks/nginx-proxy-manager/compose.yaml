@@ -1,0 +1,24 @@
+services:
+  npm:
+    image: jc21/nginx-proxy-manager:2.16.0
+    container_name: nginx-proxy-manager
+    restart: unless-stopped
+
+    ports:
+      - "192.168.0.10:80:80"
+      - "192.168.0.10:81:81"
+      - "192.168.0.10:443:443"
+
+    volumes:
+      - /srv/appdata/nginx-proxy-manager/data:/data
+      - /srv/appdata/nginx-proxy-manager/letsencrypt:/etc/letsencrypt
+
+    networks:
+      backend:
+        aliases:
+          - auth.metal.sentinull.dev
+
+networks:
+  backend:
+    external: true
+    name: backend

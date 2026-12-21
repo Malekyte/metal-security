@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+TARGET_DIR="/srv/appdata/nginx-proxy-manager/data/custom_ssl/npm-6"
+NPM_CONTAINER="nginx-proxy-manager"
+EXPECTED_LINEAGE="/etc/letsencrypt/live/metal.sentinull.dev"
+
+log() {
+    logger --tag metallurgy-acme "$1"
+    echo "$1"
+}
+
+# Certbot supplies RENEWED_LINEAGE to deploy hooks.
+if [[ "${RENEWED_LINEAGE:-}" != "${EXPECTED_LINEAGE}" ]]; then
+    log "Skipping NPM certificate sync for lineage: ${RENEWED_LINEAGE:-unset}"
+    exit 0
+fi
+
+[[ -s "${RENEWED_LINEAGE}/fullchain.pem" ]] || {
+    log "ERROR: renewed fullchain.pem is missing."
+    exit 1
+}
+
+[[ -s "${RENEWED_LINEAGE}/privkey.pem" ]] || {
+    log "ERROR: renewed privkey.pem is missing."
+    exit 1
+}
+
+tmp_chain="${TARGET_DIR}/fullchain.pem.new"
+tmp_key="${TARGET_DIR}/privkey.pem.new"
+
+backup_chain="${TARGET_DIR}/fullchain.pem.previous"
+backup_key="${TARGET_DIR}/privkey.pem.previous"
+
+cp "${TARGET_DIR}/fullchain.pem" "${backup_chain}"
+cp "${TARGET_DIR}/privkey.pem" "${backup_key}"
+
+install -o root -g root -m 644 \
+    "${RENEWED_LINEAGE}/fullchain.pem" \
+    "${tmp_chain}"
+
+install -o root -g root -m 600 \
+    "${RENEWED_LINEAGE}/privkey.pem" \
+    "${tmp_key}"
+
+mv -f "${tmp_chain}" "${TARGET_DIR}/fullchain.pem"
+mv -f "${tmp_key}" "${TARGET_DIR}/privkey.pem"
+
+if ! docker exec "${NPM_CONTAINER}" nginx -t; then
+    log "ERROR: Nginx configuration test failed; restoring previous certificate."
+
+    mv -f "${backup_chain}" "${TARGET_DIR}/fullchain.pem"
+    mv -f "${backup_key}" "${TARGET_DIR}/privkey.pem"
+
+    docker exec "${NPM_CONTAINER}" nginx -t || true
+    exit 1
+fi
+
+docker exec "${NPM_CONTAINER}" nginx -s reload
+
+rm -f "${backup_chain}" "${backup_key}"
+
+log "Renewed metal.sentinull.dev wildcard certificate synchronized to Nginx Proxy Manager."

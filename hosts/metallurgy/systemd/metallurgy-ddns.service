@@ -1,0 +1,13 @@
+[Unit]
+Description=Metallurgy GoDaddy Dynamic DNS Synchronization
+Documentation=https://developer.godaddy.com/
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+ExecStart=/usr/local/sbin/metallurgy_ddns.sh
+TimeoutStartSec=120
+UMask=0077

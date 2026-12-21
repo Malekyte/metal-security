@@ -1,0 +1,14 @@
+services:
+  adguard:
+    image: adguard/adguardhome:latest
+    container_name: adguard
+    restart: unless-stopped
+
+    volumes:
+      - /srv/appdata/adguard/work:/opt/adguardhome/work
+      - /srv/appdata/adguard/conf:/opt/adguardhome/conf
+
+    ports:
+      - "192.168.0.10:53:53/tcp"
+      - "192.168.0.10:53:53/udp"
+      - "192.168.0.10:3001:3000/tcp"

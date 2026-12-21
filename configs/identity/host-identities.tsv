@@ -1,0 +1,5 @@
+type	id	name
+user	999	metallurgy-tunnel
+group	999	systemd-journal
+user	1000	copper
+group	1000	copper

@@ -1,0 +1,14 @@
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    192.168.0.0/24             # SSH from LAN
+192.168.0.10 53/tcp        ALLOW IN    192.168.0.0/24             # AdGuard DNS TCP
+192.168.0.10 53/udp        ALLOW IN    192.168.0.0/24             # AdGuard DNS UDP
+192.168.0.10 3001/tcp      ALLOW IN    192.168.0.0/24             # AdGuard Admin
+192.168.0.10 80/tcp        ALLOW IN    192.168.0.0/24             # Reverse Proxy HTTP
+192.168.0.10 81/tcp        ALLOW IN    192.168.0.0/24             # NPM Admin
+192.168.0.10 443/tcp       ALLOW IN    192.168.0.0/24             # Reverse Proxy HTTPS

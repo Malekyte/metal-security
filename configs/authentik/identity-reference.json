@@ -1,0 +1,447 @@
+{
+  "classification": "configuration reference",
+  "deployable": false,
+  "applications": [
+    {
+      "name": "Grafana",
+      "slug": "grafana",
+      "provider": 2,
+      "policy_engine_mode": "all"
+    },
+    {
+      "name": "Metallurgy Gateway",
+      "slug": "metallurgy-gateway",
+      "provider": 9,
+      "policy_engine_mode": "all"
+    },
+    {
+      "name": "Paperless",
+      "slug": "paperless",
+      "provider": 6,
+      "policy_engine_mode": "all"
+    },
+    {
+      "name": "JSreport",
+      "slug": "jsreport",
+      "provider": 7,
+      "policy_engine_mode": "any"
+    },
+    {
+      "name": "pgAdmin",
+      "slug": "pgadmin",
+      "provider": 4,
+      "policy_engine_mode": "all"
+    }
+  ],
+  "groups": [
+    {
+      "name": "viewers",
+      "is_superuser": false
+    },
+    {
+      "name": "admins",
+      "is_superuser": false
+    },
+    {
+      "name": "agents",
+      "is_superuser": false
+    },
+    {
+      "name": "authentik Read-only",
+      "is_superuser": false
+    },
+    {
+      "name": "auditors",
+      "is_superuser": false
+    },
+    {
+      "name": "developers",
+      "is_superuser": false
+    },
+    {
+      "name": "authentik Agent-Users",
+      "is_superuser": false
+    },
+    {
+      "name": "observers",
+      "is_superuser": false
+    },
+    {
+      "name": "agent-delegators",
+      "is_superuser": false
+    },
+    {
+      "name": "reporters",
+      "is_superuser": false
+    },
+    {
+      "name": "operators",
+      "is_superuser": false
+    },
+    {
+      "name": "authentik Admins",
+      "is_superuser": true
+    }
+  ],
+  "oauth2_providers": [
+    {
+      "name": "Grafana",
+      "client_type": "confidential",
+      "access_code_validity": "minutes=1",
+      "access_token_validity": "minutes=5",
+      "refresh_token_validity": "days=30",
+      "issuer_mode": "per_provider",
+      "include_claims_in_id_token": true
+    },
+    {
+      "name": "pgAdmin",
+      "client_type": "confidential",
+      "access_code_validity": "minutes=1",
+      "access_token_validity": "minutes=5",
+      "refresh_token_validity": "days=30",
+      "issuer_mode": "per_provider",
+      "include_claims_in_id_token": true
+    },
+    {
+      "name": "Paperless",
+      "client_type": "confidential",
+      "access_code_validity": "minutes=1",
+      "access_token_validity": "minutes=5",
+      "refresh_token_validity": "days=30",
+      "issuer_mode": "per_provider",
+      "include_claims_in_id_token": true
+    },
+    {
+      "name": "JSreport",
+      "client_type": "confidential",
+      "access_code_validity": "minutes=1",
+      "access_token_validity": "minutes=5",
+      "refresh_token_validity": "days=30",
+      "issuer_mode": "per_provider",
+      "include_claims_in_id_token": true
+    },
+    {
+      "name": "Metallurgy Gateway",
+      "client_type": "confidential",
+      "access_code_validity": "minutes=1",
+      "access_token_validity": "minutes=5",
+      "refresh_token_validity": "days=30",
+      "issuer_mode": "per_provider",
+      "include_claims_in_id_token": true
+    }
+  ],
+  "flows": [
+    {
+      "name": "default-authenticator-static-setup",
+      "slug": "default-authenticator-static-setup",
+      "designation": "stage_configuration",
+      "authentication": "require_authenticated"
+    },
+    {
+      "name": "Welcome to authentik! Please select a username.",
+      "slug": "default-source-enrollment",
+      "designation": "enrollment",
+      "authentication": "none"
+    },
+    {
+      "name": "Logout",
+      "slug": "default-invalidation-flow",
+      "designation": "invalidation",
+      "authentication": "none"
+    },
+    {
+      "name": "default-oobe-setup",
+      "slug": "initial-setup",
+      "designation": "stage_configuration",
+      "authentication": "require_superuser"
+    },
+    {
+      "name": "default-authenticator-webauthn-setup",
+      "slug": "default-authenticator-webauthn-setup",
+      "designation": "stage_configuration",
+      "authentication": "require_authenticated"
+    },
+    {
+      "name": "Pre-Authentication",
+      "slug": "default-source-pre-authentication",
+      "designation": "stage_configuration",
+      "authentication": "none"
+    },
+    {
+      "name": "Welcome to authentik!",
+      "slug": "default-authentication-flow",
+      "designation": "authentication",
+      "authentication": "none"
+    },
+    {
+      "name": "Authorize Application",
+      "slug": "default-provider-authorization-implicit-consent",
+      "designation": "authorization",
+      "authentication": "require_authenticated"
+    },
+    {
+      "name": "Request access",
+      "slug": "default-request",
+      "designation": "stage_configuration",
+      "authentication": "require_authenticated"
+    },
+    {
+      "name": "Authorize Application",
+      "slug": "default-provider-authorization-explicit-consent",
+      "designation": "authorization",
+      "authentication": "require_authenticated"
+    },
+    {
+      "name": "default-authenticator-totp-setup",
+      "slug": "default-authenticator-totp-setup",
+      "designation": "stage_configuration",
+      "authentication": "require_authenticated"
+    },
+    {
+      "name": "Welcome to authentik!",
+      "slug": "default-source-authentication",
+      "designation": "authentication",
+      "authentication": "require_unauthenticated"
+    },
+    {
+      "name": "Change Password",
+      "slug": "default-password-change",
+      "designation": "stage_configuration",
+      "authentication": "require_authenticated"
+    },
+    {
+      "name": "User settings",
+      "slug": "default-user-settings-flow",
+      "designation": "stage_configuration",
+      "authentication": "require_authenticated"
+    },
+    {
+      "name": "Logged out of application",
+      "slug": "default-provider-invalidation-flow",
+      "designation": "invalidation",
+      "authentication": "none"
+    }
+  ],
+  "policy_bindings": [
+    {
+      "target": "3d7aa10f-5d0b-43ea-baa3-1bbc13d7ba6c",
+      "policy": null,
+      "group": "9aed057a-7050-4b8b-8436-4f96891cb3a2",
+      "enabled": true,
+      "negate": false,
+      "order": 0,
+      "timeout": 30,
+      "failure_result": false
+    },
+    {
+      "target": "09ac9b54-872e-4d27-89bd-59bbb6753f96",
+      "policy": "0dadc2b4-7a10-43c5-aea8-4ad649203af0",
+      "group": null,
+      "enabled": true,
+      "negate": false,
+      "order": 0,
+      "timeout": 30,
+      "failure_result": false
+    },
+    {
+      "target": "f324da38-ff5e-4382-bb77-30d6c23c671d",
+      "policy": "7fbb8938-2ef7-4df4-9fac-820978e6d4bf",
+      "group": null,
+      "enabled": true,
+      "negate": false,
+      "order": 0,
+      "timeout": 30,
+      "failure_result": false
+    },
+    {
+      "target": "4388a510-a1c5-4d4d-8d74-80874c773bac",
+      "policy": null,
+      "group": "a3914ce9-a50f-4f7d-9ccf-a343dae587fa",
+      "enabled": true,
+      "negate": false,
+      "order": 2,
+      "timeout": 30,
+      "failure_result": false
+    },
+    {
+      "target": "0378e98a-5036-4b19-b937-59ced2d353ed",
+      "policy": "69faf715-d778-408b-877e-0094a5f707ee",
+      "group": null,
+      "enabled": true,
+      "negate": false,
+      "order": 0,
+      "timeout": 30,
+      "failure_result": false
+    },
+    {
+      "target": "4905c915-d090-4ab1-9d99-6290d0f8f77f",
+      "policy": "a06eb3cc-4882-4e23-9ca7-b303de897b5e",
+      "group": null,
+      "enabled": true,
+      "negate": false,
+      "order": 0,
+      "timeout": 30,
+      "failure_result": false
+    },
+    {
+      "target": "c56f4979-e9f3-4ccd-8711-0827a4c46218",
+      "policy": "986fac11-9022-42c2-a170-2f57c6da1ac6",
+      "group": null,
+      "enabled": true,
+      "negate": false,
+      "order": 0,
+      "timeout": 30,
+      "failure_result": false
+    },
+    {
+      "target": "f324da38-ff5e-4382-bb77-30d6c23c671d",
+      "policy": "6999fac2-6423-418d-a9bd-845514a7e1f1",
+      "group": null,
+      "enabled": true,
+      "negate": false,
+      "order": 1,
+      "timeout": 30,
+      "failure_result": false
+    },
+    {
+      "target": "1f482753-2ad0-4749-90af-d22cec8441ad",
+      "policy": "15fc97e4-b17c-4fd6-baeb-f08f397bfc66",
+      "group": null,
+      "enabled": true,
+      "negate": false,
+      "order": 0,
+      "timeout": 30,
+      "failure_result": false
+    },
+    {
+      "target": "1a9c905b-f24e-4bdd-ab4b-edc07794fa1b",
+      "policy": "f0f49622-4baf-4fb8-a3b5-12d27dd1f694",
+      "group": null,
+      "enabled": true,
+      "negate": false,
+      "order": 0,
+      "timeout": 30,
+      "failure_result": false
+    },
+    {
+      "target": "4388a510-a1c5-4d4d-8d74-80874c773bac",
+      "policy": null,
+      "group": "2017d096-dac0-463e-b560-fa556309473c",
+      "enabled": true,
+      "negate": false,
+      "order": 0,
+      "timeout": 30,
+      "failure_result": false
+    },
+    {
+      "target": "82ccf684-de47-4de9-afc2-6fcae75c2993",
+      "policy": "402a777a-8eae-4b26-82a6-eaf4f309e102",
+      "group": null,
+      "enabled": true,
+      "negate": false,
+      "order": 10,
+      "timeout": 30,
+      "failure_result": true
+    },
+    {
+      "target": "aecf94b5-ed26-4a79-9fa1-f6a529e95698",
+      "policy": "c779cd39-2024-478b-9921-a7c16b78a6b3",
+      "group": null,
+      "enabled": true,
+      "negate": false,
+      "order": 0,
+      "timeout": 30,
+      "failure_result": false
+    },
+    {
+      "target": "1a9c6993-8966-400a-877c-2300c26caed9",
+      "policy": "7fbb8938-2ef7-4df4-9fac-820978e6d4bf",
+      "group": null,
+      "enabled": true,
+      "negate": false,
+      "order": 0,
+      "timeout": 30,
+      "failure_result": false
+    },
+    {
+      "target": "4145102b-bcac-4aea-9539-79f26721195e",
+      "policy": "ce2780f9-d641-44ce-9f91-b5274ca73063",
+      "group": null,
+      "enabled": true,
+      "negate": false,
+      "order": 1,
+      "timeout": 30,
+      "failure_result": false
+    },
+    {
+      "target": "4388a510-a1c5-4d4d-8d74-80874c773bac",
+      "policy": null,
+      "group": "44629cb7-9f53-4134-8cdb-be1a07c7d263",
+      "enabled": true,
+      "negate": false,
+      "order": 1,
+      "timeout": 30,
+      "failure_result": false
+    },
+    {
+      "target": "aedb49fa-e139-43b8-be3a-f30f159cf15e",
+      "policy": "33e8706c-ec47-4efc-af62-66ccae8bac10",
+      "group": null,
+      "enabled": true,
+      "negate": false,
+      "order": 0,
+      "timeout": 30,
+      "failure_result": false
+    },
+    {
+      "target": "4145102b-bcac-4aea-9539-79f26721195e",
+      "policy": "7fbb8938-2ef7-4df4-9fac-820978e6d4bf",
+      "group": null,
+      "enabled": true,
+      "negate": false,
+      "order": 0,
+      "timeout": 30,
+      "failure_result": false
+    },
+    {
+      "target": "1a9c6993-8966-400a-877c-2300c26caed9",
+      "policy": "1c08e221-e8b6-461f-9a21-e29e9de2c3d3",
+      "group": null,
+      "enabled": true,
+      "negate": false,
+      "order": 1,
+      "timeout": 30,
+      "failure_result": false
+    },
+    {
+      "target": "d913113e-0256-4eb8-9271-0110973623be",
+      "policy": "3284a211-9aed-40a1-809d-fb24203d2b16",
+      "group": null,
+      "enabled": true,
+      "negate": false,
+      "order": 0,
+      "timeout": 30,
+      "failure_result": false
+    },
+    {
+      "target": "a4581ab6-b47b-4b35-904c-407b33e12e20",
+      "policy": "867fa650-6279-417a-89c3-bfad08960d42",
+      "group": null,
+      "enabled": true,
+      "negate": false,
+      "order": 10,
+      "timeout": 30,
+      "failure_result": true
+    },
+    {
+      "target": "09ac9b54-872e-4d27-89bd-59bbb6753f96",
+      "policy": "98b067aa-173f-4808-ad01-7b8e43cb7d98",
+      "group": null,
+      "enabled": true,
+      "negate": false,
+      "order": 1,
+      "timeout": 30,
+      "failure_result": false
+    }
+  ]
+}

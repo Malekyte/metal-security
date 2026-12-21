@@ -1,0 +1,116 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+ENV_FILE="/etc/metallurgy/acme/godaddy.env"
+STATE_DIR="/run/metallurgy/acme"
+ZONE="sentinull.dev"
+
+log() {
+    logger --tag metallurgy-acme "$1"
+    echo "$1"
+}
+
+[[ -n "${CERTBOT_DOMAIN:-}" ]] || {
+    log "ERROR: CERTBOT_DOMAIN is not set."
+    exit 1
+}
+
+[[ -n "${CERTBOT_VALIDATION:-}" ]] || {
+    log "ERROR: CERTBOT_VALIDATION is not set."
+    exit 1
+}
+
+[[ -r "${ENV_FILE}" ]] || {
+    log "ERROR: ${ENV_FILE} is not readable."
+    exit 1
+}
+
+set -a
+source "${ENV_FILE}"
+set +a
+
+[[ -n "${GODADDY_PAT:-}" ]] || {
+    log "ERROR: GODADDY_PAT is not set."
+    exit 1
+}
+
+install -d -m 700 "${STATE_DIR}"
+
+domain="${CERTBOT_DOMAIN#\*.}"
+record_fqdn="_acme-challenge.${domain}"
+record_name="${record_fqdn%.${ZONE}}"
+
+state_key="$(
+    printf '%s' "${CERTBOT_VALIDATION}" |
+    sha256sum |
+    awk '{print $1}'
+)"
+
+state_file="${STATE_DIR}/${state_key}.record"
+
+payload="$(
+    python3 - "${record_name}" "${CERTBOT_VALIDATION}" <<'PY'
+import json
+import sys
+
+print(json.dumps({
+    "type": "TXT",
+    "name": sys.argv[1],
+    "data": sys.argv[2],
+    "ttl": 600
+}))
+PY
+)"
+
+request_id="$(python3 -c 'import uuid; print(uuid.uuid4())')"
+
+response="$(
+    curl --fail-with-body --silent --show-error \
+        -X POST \
+        "https://api.godaddy.com/v3/domains/zones/${ZONE}/dns-records" \
+        -H "Authorization: Bearer ${GODADDY_PAT}" \
+        -H "Content-Type: application/json" \
+        -H "Idempotency-Key: ${request_id}" \
+        -d "${payload}"
+)"
+
+record_id="$(
+    printf '%s' "${response}" |
+    python3 -c 'import json,sys; print(json.load(sys.stdin)["recordId"])'
+)"
+
+printf '%s\n' "${record_id}" > "${state_file}"
+chmod 600 "${state_file}"
+
+log "Created TXT ${record_fqdn}; waiting for authoritative DNS propagation."
+
+deadline=$((SECONDS + 300))
+
+while (( SECONDS < deadline )); do
+    all_ready=1
+
+    mapfile -t nameservers < <(
+        dig +short NS "${ZONE}" |
+        sed 's/\.$//'
+    )
+
+    for ns in "${nameservers[@]}"; do
+        if ! dig +short TXT "${record_fqdn}" "@${ns}" |
+             tr -d '"' |
+             grep -Fxq "${CERTBOT_VALIDATION}"; then
+            all_ready=0
+            break
+        fi
+    done
+
+    if (( all_ready == 1 )); then
+        log "TXT ${record_fqdn} visible on all authoritative nameservers."
+        exit 0
+    fi
+
+    sleep 5
+done
+
+log "ERROR: DNS propagation timed out for ${record_fqdn}."
+exit 1

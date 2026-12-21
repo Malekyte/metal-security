@@ -1,0 +1,11 @@
+[Unit]
+Description=Metallurgy Dynamic DNS Synchronization Timer
+
+[Timer]
+OnBootSec=60s
+OnUnitActiveSec=5min
+AccuracySec=15s
+Unit=metallurgy-ddns.service
+
+[Install]
+WantedBy=timers.target
