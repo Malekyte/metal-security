@@ -86,3 +86,20 @@ AdGuard configuration, NPM state, Authentik database and
 persistent files, certificate material and external credentials.
 
 Repository references alone are insufficient for recovery.
+
+## Managed filesystem permissions
+
+`configs/filesystem/permissions.tsv` records required ownership
+and permission settings for security-sensitive persistent paths.
+
+The Nginx Proxy Manager storage root must be root-owned with
+mode 0700. Its SQLite database must have mode 0600.
+
+The tunnel service requires its allocated UID/GID 20001 and
+the corresponding state and configuration directory ownership.
+
+Tunnel implementation artifacts belong to the Agency domain.
+Security owns the identity allocation and isolation requirements.
+
+The permission registry is declarative and is not an automatic
+deployment or remediation mechanism.

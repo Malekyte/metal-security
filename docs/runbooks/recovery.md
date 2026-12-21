@@ -48,3 +48,24 @@ configuration references stored in this repository.
 - Test application-state restoration.
 - Define recovery time and recovery point objectives.
 - Validate certificate deployment and renewal.
+
+## Security-sensitive permission restoration
+
+After restoring or recreating Nginx Proxy Manager:
+
+1. Validate the storage root ownership and mode.
+2. Validate SQLite database ownership and mode.
+3. Confirm ordinary host users cannot access protected storage.
+4. Confirm the container retains required storage access.
+5. Validate Nginx configuration and application availability.
+
+After restoring the tunnel service:
+
+1. Validate the allocated UID/GID against the identity registry.
+2. Restore only explicitly identified service ownership.
+3. Verify systemd credential delivery and storage isolation.
+4. Validate health, readiness and authenticated MCP connectivity.
+
+Consult `configs/filesystem/permissions.tsv` for required values.
+
+Do not recursively change application storage ownership.

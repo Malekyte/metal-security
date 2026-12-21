@@ -51,3 +51,32 @@ must also be evaluated.
 
 The observed registry will become an approved allocation
 registry only after remediation and review.
+
+## Host service identity allocation
+
+The range 20000-20999 is designated for custom Metallurgy
+host service identities, subject to collision assessment.
+
+The allocation registry is maintained in
+`configs/identity/allocations.tsv`.
+
+Before allocating an identity:
+
+- Check host user and group databases.
+- Check active and configured container identities.
+- Check persistent storage ownership.
+- Assess supplementary group memberships.
+- Record the owning functional domain.
+- Validate effective service isolation.
+
+The metallurgy-tunnel account is allocated UID/GID 20001.
+
+Container image-defined identities must not be changed solely
+to eliminate numeric overlaps. Effective filesystem access
+and application compatibility must be evaluated first.
+
+Observed identity inventories are point-in-time references,
+not authoritative allocation records.
+
+Host service identity changes must never trigger indiscriminate
+recursive ownership changes across application storage.
