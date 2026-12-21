@@ -1,0 +1,6 @@
+path	type	uid	gid	mode	domain
+/srv/appdata/nginx-proxy-manager	directory	0	0	0700	security
+/srv/appdata/nginx-proxy-manager/data/database.sqlite	file	0	0	0600	security
+/var/lib/metallurgy-tunnel	directory	20001	20001	0700	agency
+/etc/metallurgy/tunnel	directory	0	20001	0750	agency
+/etc/metallurgy/tunnel/openai-api-key	file	0	0	0600	agency

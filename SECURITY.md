@@ -36,3 +36,19 @@ and verification of dependent services.
 
 Report suspected credential exposure privately to the
 Metallurgy administrator.
+
+## Remediation status
+
+The tunnel identity collision and NPM persistent storage
+permission findings have been remediated and operationally
+validated.
+
+See `docs/remediation.md` for current finding dispositions,
+validation evidence and outstanding security work.
+
+The identity allocation and filesystem permission registries
+define required controls. They do not automatically enforce
+those controls.
+
+Operational remediation does not constitute full security
+accreditation or prove absence of historical exposure.

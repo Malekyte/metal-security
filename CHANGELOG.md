@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.1.1]
+
+### Security
+
+- Remediated the tunnel host identity collision.
+- Allocated dedicated tunnel UID/GID 20001.
+- Established explicit tunnel application storage isolation.
+- Restricted NPM persistent storage root to mode 0700.
+- Restricted NPM SQLite database to mode 0600.
+- Verified authenticated gateway connectivity.
+
+### Added
+
+- Host service identity allocation registry.
+- Managed filesystem permission requirements.
+- Living security remediation register.
+
+### Changed
+
+- Refreshed observed host and container identities.
+- Updated identity governance, dependencies and recovery requirements.
+
+### Limitations
+
+- Permission enforcement and drift detection are not automated.
+- Tunnel deployment artifacts remain owned by Agency.
+- Broader operational security acceptance remains outstanding.
+
 ## [0.1.0]
 
 Initial observed production baseline.
